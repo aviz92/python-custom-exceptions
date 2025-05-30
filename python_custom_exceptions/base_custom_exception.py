@@ -29,7 +29,8 @@ class BaseCustomException(Exception):
             'message': self.message,
             'diagnostic_info': self.diagnostic_info,
         }
-        return get_full_exception_message(exception_content)
+        # return get_full_exception_message(exception_content)
+        return dumps(exception_content, indent=4, sort_keys=False, default=str)
 
     def __repr__(self):
         return self.__str__()

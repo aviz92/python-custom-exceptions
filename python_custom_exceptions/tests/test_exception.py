@@ -27,7 +27,7 @@ def test_unsupported_exceptions():
             unsupported_subject="FeatureX",
             diagnostic_info={"code": 123}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_wrong_usage_exception():
@@ -36,7 +36,7 @@ def test_wrong_usage_exception():
             message="bad call",
             diagnostic_info={"hint": "use method X"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_comparison_exception():
@@ -47,7 +47,7 @@ def test_comparison_exception():
             actual_value="43",
             diagnostic_info={"context": "comparison test"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_timed_execution_exception():
@@ -57,7 +57,7 @@ def test_timed_execution_exception():
             timeout=30,
             diagnostic_info={"timeout_code": "T30"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_operation_exception():
@@ -66,7 +66,7 @@ def test_operation_exception():
             operation="save file",
             diagnostic_info={"reason": "disk full"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_not_operational_exception():
@@ -75,7 +75,7 @@ def test_not_operational_exception():
             subject="ServiceX",
             diagnostic_info={"uptime": "0s"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_exist_after_operation_exception():
@@ -85,7 +85,7 @@ def test_exist_after_operation_exception():
             operation="delete",
             diagnostic_info={"path": "/tmp"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_not_exist_after_operation_exception():
@@ -95,7 +95,7 @@ def test_not_exist_after_operation_exception():
             operation="create",
             diagnostic_info={"path": "/tmp/folder"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_unexpectedly_succeeded_operation_exception():
@@ -104,7 +104,7 @@ def test_unexpectedly_succeeded_operation_exception():
             operation="fail_test",
             diagnostic_info={"status": "success"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_non_allowed_event_exception_with_level():
@@ -113,7 +113,7 @@ def test_non_allowed_event_exception_with_level():
             level="ERROR",
             diagnostic_info={"event": "unauthorized"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_non_allowed_event_exception_without_level():
@@ -121,7 +121,7 @@ def test_non_allowed_event_exception_without_level():
         raise NonAllowedEventException(
             diagnostic_info={"event": "unauthorized"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_unsupported_os_exceptions():
@@ -130,7 +130,7 @@ def test_unsupported_os_exceptions():
             os_name="Solaris",
             diagnostic_info={"os_version": "11.4"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_connection_exception():
@@ -140,7 +140,7 @@ def test_connection_exception():
             message='Connection failed',
             diagnostic_info={"host": "db.example.com"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
 
 
 def test_connection_exception_without_message():
@@ -149,4 +149,4 @@ def test_connection_exception_without_message():
             host="Database",
             diagnostic_info={"host": "db.example.com"}
         )
-    logger.info(exc_info.value)  # noqa
+    logger.info(f'\n{exc_info.value}')  # noqa
