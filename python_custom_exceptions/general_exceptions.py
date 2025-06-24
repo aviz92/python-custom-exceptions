@@ -61,6 +61,32 @@ class TimedExecutionException(BaseCustomException):
         )
 
 
+class IsExistException(BaseCustomException):
+    def __init__(
+            self,
+            subject: str,
+            diagnostic_info: Optional[dict] = None,
+    ):
+        message = f'{subject} is exists'
+        super().__init__(
+            message_with_marking_dynamic_variables=message,
+            diagnostic_info=diagnostic_info,
+        )
+
+
+class IsNotExistException(BaseCustomException):
+    def __init__(
+            self,
+            subject: str,
+            diagnostic_info: Optional[dict] = None,
+    ):
+        message = f'{subject} is not exists'
+        super().__init__(
+            message_with_marking_dynamic_variables=message,
+            diagnostic_info=diagnostic_info,
+        )
+
+
 class OperationException(BaseCustomException):
     def __init__(
             self,
