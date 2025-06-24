@@ -32,12 +32,15 @@ class WrongUsageException(BaseCustomException):
 class ComparisonException(BaseCustomException):
     def __init__(
             self,
-            subject: str,
             expected_value: str,
             actual_value: str,
+            subject: Optional[str] = None,
             diagnostic_info: Optional[dict] = None,
     ):
-        message = f'Expected {subject} to be [{expected_value}], but got [{actual_value}]'
+        if subject:
+            message = f'Expected {subject} to be [{expected_value}], but got [{actual_value}]'
+        else:
+            message = f'Expected [{expected_value}], but got [{actual_value}]'
         super().__init__(
             message_with_marking_dynamic_variables=message,
             diagnostic_info=diagnostic_info,
