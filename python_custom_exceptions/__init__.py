@@ -2,6 +2,8 @@ from python_custom_exceptions.base_custom_exception import BaseCustomException
 from python_custom_exceptions.general_exceptions import (
     ComparisonException,
     ExistAfterOperationException,
+    IsExistException,
+    IsNotExistException,
     NonAllowedEventException,
     NotExistAfterOperationException,
     NotOperationalException,
@@ -20,6 +22,8 @@ __all__ = [
 
     "ComparisonException",
     "ExistAfterOperationException",
+    "IsExistException",
+    "IsNotExistException",
     "NonAllowedEventException",
     "NotExistAfterOperationException",
     "NotOperationalException",
