@@ -8,7 +8,7 @@ from typing import Optional, TypedDict
 class DiagnosticInfo(TypedDict): ...
 
 
-def serializeserialize_data_data(obj):
+def serialize_data(obj):
     if isinstance(obj, (Enum, StrEnum)):
         return obj.value
     if is_dataclass(obj):
