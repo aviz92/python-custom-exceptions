@@ -15,10 +15,10 @@ def serialize_data(obj):
         return obj.__dict__
     if isinstance(obj, Enum):
         return obj.value
-    # if isinstance(obj, set):
-    #     return list(obj)
-    # if isinstance(obj, tuple):
-    #     return list(obj)
+    if isinstance(obj, set):
+        return list(obj)
+    if isinstance(obj, tuple):
+        return list(obj)
     raise TypeError(f"Type {type(obj)} not serializable")
 
 
