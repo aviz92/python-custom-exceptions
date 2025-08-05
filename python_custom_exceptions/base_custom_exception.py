@@ -8,7 +8,7 @@ from typing import Optional, TypedDict
 class DiagnosticInfo(TypedDict): ...
 
 
-def serialize_data(obj):
+def default_serialize(obj: object) -> object:
     if isinstance(obj, (Enum, StrEnum)):
         return obj.value
     if is_dataclass(obj):
@@ -20,6 +20,10 @@ def serialize_data(obj):
     if isinstance(obj, tuple):
         return list(obj)
     raise TypeError(f"Type {type(obj)} not serializable")
+
+
+def serialize_data(obj: object) -> dict:
+    return json.loads(json.dumps(obj, default=default_serialize))
 
 
 def get_full_exception_message(content: dict) -> str:
@@ -37,7 +41,6 @@ class BaseCustomException(Exception):
     ):
         if is_dataclass(diagnostic_info):
             diagnostic_info = diagnostic_info.__dict__
-        # diagnostic_info = json.loads(json.dumps(diagnostic_info, default=serialize_data))
 
         self.exception_type = type(self).__name__
         self.message = message_with_marking_dynamic_variables
