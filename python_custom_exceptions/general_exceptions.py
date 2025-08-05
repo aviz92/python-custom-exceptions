@@ -5,9 +5,9 @@ from python_custom_exceptions import BaseCustomException, DiagnosticInfo
 
 class UnsupportedExceptions(BaseCustomException):
     def __init__(
-            self,
-            unsupported_subject: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        unsupported_subject: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'{unsupported_subject} is unsupported'
         super().__init__(
@@ -18,9 +18,9 @@ class UnsupportedExceptions(BaseCustomException):
 
 class WrongUsageException(BaseCustomException):
     def __init__(
-            self,
-            message: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        message: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'Wrong usage: {message}'
         super().__init__(
@@ -31,11 +31,11 @@ class WrongUsageException(BaseCustomException):
 
 class ComparisonException(BaseCustomException):
     def __init__(
-            self,
-            expected_value: str,
-            actual_value: str,
-            subject: Optional[str] = None,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        expected_value: str,
+        actual_value: str,
+        subject: Optional[str] = None,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         if subject:
             message = f'Expected {subject} to be [{expected_value}], but got [{actual_value}]'
@@ -49,10 +49,10 @@ class ComparisonException(BaseCustomException):
 
 class TimedExecutionException(BaseCustomException):
     def __init__(
-            self,
-            operation: str,
-            timeout: str | int,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        operation: str,
+        timeout: str | int,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'Operation {operation} did not succeed within [{timeout}] seconds'
         super().__init__(
@@ -63,9 +63,9 @@ class TimedExecutionException(BaseCustomException):
 
 class IsExistException(BaseCustomException):
     def __init__(
-            self,
-            subject: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        subject: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'[{subject}] is exists'
         super().__init__(
@@ -76,9 +76,9 @@ class IsExistException(BaseCustomException):
 
 class IsNotExistException(BaseCustomException):
     def __init__(
-            self,
-            subject: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        subject: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'[{subject}] is not exists'
         super().__init__(
@@ -89,9 +89,9 @@ class IsNotExistException(BaseCustomException):
 
 class OperationException(BaseCustomException):
     def __init__(
-            self,
-            operation: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        operation: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'Operation {operation} failed'
         super().__init__(
@@ -102,9 +102,9 @@ class OperationException(BaseCustomException):
 
 class NotOperationalException(BaseCustomException):
     def __init__(
-            self,
-            subject: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        subject: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'{subject} is not Operational'
         super().__init__(
@@ -115,10 +115,10 @@ class NotOperationalException(BaseCustomException):
 
 class ExistAfterOperationException(BaseCustomException):
     def __init__(
-            self,
-            subject: str,
-            operation: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        subject: str,
+        operation: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'{subject} exists after trying to {operation}'
         super().__init__(
@@ -129,10 +129,10 @@ class ExistAfterOperationException(BaseCustomException):
 
 class NotExistAfterOperationException(BaseCustomException):
     def __init__(
-            self,
-            subject: str,
-            operation: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        subject: str,
+        operation: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'{subject} does not exist after trying to {operation}'
         super().__init__(
@@ -143,9 +143,9 @@ class NotExistAfterOperationException(BaseCustomException):
 
 class UnexpectedlySucceededOperationException(BaseCustomException):
     def __init__(
-            self,
-            operation: str,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        operation: str,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = f'Operation {operation} unexpectedly succeeded'
         super().__init__(
@@ -156,9 +156,9 @@ class UnexpectedlySucceededOperationException(BaseCustomException):
 
 class NonAllowedEventException(BaseCustomException):
     def __init__(
-            self,
-            level: Optional[str] = None,
-            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
+        self,
+        level: Optional[str] = None,
+        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = \
             f'Non allowed {level} event occurred during test' if level else 'Non allowed event occurred during test'
