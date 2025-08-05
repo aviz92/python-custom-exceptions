@@ -1,6 +1,18 @@
 from dataclasses import is_dataclass
+from enum import Enum, StrEnum
 from json import dumps
-from typing import Optional
+from typing import Optional, TypedDict
+
+
+class DiagnosticInfo(TypedDict): ...
+
+
+def serialize_data(obj):
+    if isinstance(obj, (Enum, StrEnum)):
+        return obj.value
+    if is_dataclass(obj):
+        return obj.__dict__
+    raise TypeError(f"Type {type(obj)} not serializable")
 
 
 def get_full_exception_message(content: dict) -> str:

@@ -1,4 +1,4 @@
-from python_custom_exceptions.base_custom_exception import BaseCustomException
+from python_custom_exceptions.base_custom_exception import BaseCustomException, DiagnosticInfo
 from python_custom_exceptions.general_exceptions import (
     ComparisonException,
     ExistAfterOperationException,
@@ -19,6 +19,7 @@ from python_custom_exceptions.connection_exceptions import ConnectionException
 
 __all__ = [
     "BaseCustomException",
+    "DiagnosticInfo",
 
     "ComparisonException",
     "ExistAfterOperationException",

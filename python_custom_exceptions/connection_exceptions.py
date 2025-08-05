@@ -1,6 +1,6 @@
 from typing import Optional
 
-from python_custom_exceptions import BaseCustomException
+from python_custom_exceptions import BaseCustomException, DiagnosticInfo
 
 
 class ConnectionException(BaseCustomException):
@@ -8,7 +8,7 @@ class ConnectionException(BaseCustomException):
             self,
             host: Optional[str],
             message: Optional[str] = None,
-            diagnostic_info: Optional[dict] = None,
+            diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
         message = (
             f'Connection failed: Unable to establish a connection to the remote host ["{host}"]. '
