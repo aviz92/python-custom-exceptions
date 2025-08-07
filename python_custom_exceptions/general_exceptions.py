@@ -32,8 +32,8 @@ class WrongUsageException(BaseCustomException):
 class ComparisonException(BaseCustomException):
     def __init__(
         self,
-        expected_value: str,
-        actual_value: str,
+        expected_value: int,
+        actual_value: int,
         subject: Optional[str] = None,
         diagnostic_info: Optional[dict | DiagnosticInfo] = None,
     ):
