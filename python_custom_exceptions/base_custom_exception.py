@@ -1,25 +1,12 @@
 import json
 from dataclasses import is_dataclass
-from enum import Enum, StrEnum
 from json import dumps
 from typing import Optional, TypedDict
 
+from python_base_toolkit.utils.data_serialization import default_serialize
+
 
 class DiagnosticInfo(TypedDict): ...
-
-
-def default_serialize(obj: object) -> object:
-    if isinstance(obj, (Enum, StrEnum)):
-        return obj.value
-    if is_dataclass(obj):
-        return obj.__dict__
-    if isinstance(obj, Enum):
-        return obj.value
-    if isinstance(obj, set):
-        return list(obj)
-    if isinstance(obj, tuple):
-        return list(obj)
-    raise TypeError(f"Type {type(obj)} not serializable")
 
 
 def serialize_data(obj: object) -> dict:

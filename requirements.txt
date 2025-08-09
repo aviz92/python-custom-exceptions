@@ -5,3 +5,4 @@ pytest
 pathlib
 
 custom-python-logger
+python-base-toolkit @ git+https://github.com/aviz92/python-base-toolkit.git
