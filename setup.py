@@ -1,6 +1,6 @@
 from setuptools import setup, find_packages
 
-package_version = '0.0.4'
+package_version = '0.0.5'
 
 package_name = 'python-custom-exceptions'
 package_description = 'A collection of custom exceptions for Python projects.'
