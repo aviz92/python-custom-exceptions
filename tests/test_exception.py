@@ -1,7 +1,7 @@
 # test_custom_exceptions.py
 
 import pytest
-from custom_python_logger import get_logger
+from custom_python_logger import build_logger
 
 from python_custom_exceptions import (
     ComparisonException,
@@ -18,7 +18,7 @@ from python_custom_exceptions import (
     WrongUsageException,
 )
 
-logger = get_logger(project_name="custom_exceptions_test")
+logger = build_logger(project_name="custom_exceptions_test")
 
 
 def test_unsupported_exceptions():
@@ -41,8 +41,8 @@ def test_comparison_exception():
     with pytest.raises(ComparisonException) as exc_info:
         raise ComparisonException(
             subject="value",
-            expected_value="42",
-            actual_value="43",
+            expected_value=42,
+            actual_value=43,
             diagnostic_info={"context": "comparison test"},
         )
     logger.info(f"\n{exc_info.value}")  # noqa

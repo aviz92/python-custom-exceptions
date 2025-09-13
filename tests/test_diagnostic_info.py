@@ -1,10 +1,9 @@
 # test_diagnostic_info.py
 
 from dataclasses import dataclass
-from enum import Enum
 
 import pytest
-from custom_python_logger import get_logger
+from custom_python_logger import build_logger
 
 from python_custom_exceptions import (
     BaseCustomException,
@@ -13,7 +12,7 @@ from python_custom_exceptions import (
     WrongUsageException,
 )
 
-logger = get_logger(project_name="custom_exceptions_test")
+logger = build_logger(project_name="custom_exceptions_test")
 
 
 class DiagnosticInfoTest(DiagnosticInfo):
@@ -104,7 +103,7 @@ def test_diagnostic_info_with_dataclass():
 
     exception = BaseCustomException(
         message_with_marking_dynamic_variables="Dataclass test",
-        diagnostic_info=error_details,
+        diagnostic_info=error_details.__dict__,
     )
 
     # The dataclass should be converted to dict
