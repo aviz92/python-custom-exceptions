@@ -28,11 +28,7 @@ class DiagnosticInfoNested(DiagnosticInfo):
 
 def test_diagnostic_info_basic_usage():
     """Test basic usage of DiagnosticInfo as a dictionary"""
-    diagnostic_info = DiagnosticInfoTest(
-        error_code=404,
-        message="Not found",
-        timestamp="2023-10-01T12:00:00Z"
-    )
+    diagnostic_info = DiagnosticInfoTest(error_code=404, message="Not found", timestamp="2023-10-01T12:00:00Z")
 
     exception = BaseCustomException(
         message_with_marking_dynamic_variables="Test message",
@@ -46,20 +42,14 @@ def test_diagnostic_info_basic_usage():
 
 def test_diagnostic_info_empty_dict():
     """Test DiagnosticInfo with empty dictionary"""
-    exception = BaseCustomException(
-        message_with_marking_dynamic_variables="Test message",
-        diagnostic_info={}
-    )
+    exception = BaseCustomException(message_with_marking_dynamic_variables="Test message", diagnostic_info={})
 
     assert exception.diagnostic_info == {}
 
 
 def test_diagnostic_info_none():
     """Test DiagnosticInfo with None value"""
-    exception = BaseCustomException(
-        message_with_marking_dynamic_variables="Test message",
-        diagnostic_info=None
-    )
+    exception = BaseCustomException(message_with_marking_dynamic_variables="Test message", diagnostic_info=None)
 
     assert exception.diagnostic_info == {}
 
@@ -70,15 +60,9 @@ def test_diagnostic_info_nested_structure():
         error={
             "code": 500,
             "type": "Internal Server Error",
-            "details": {
-                "component": "database",
-                "operation": "query"
-            },
+            "details": {"component": "database", "operation": "query"},
         },
-        context={
-            "user_id": 12345,
-            "session_id": "abc123"
-        },
+        context={"user_id": 12345, "session_id": "abc123"},
     )
 
     exception = BaseCustomException(

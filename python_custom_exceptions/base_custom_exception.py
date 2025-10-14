@@ -1,7 +1,7 @@
 import json
 from dataclasses import is_dataclass
 from json import dumps
-from typing import Optional, TypedDict
+from typing import TypedDict
 
 from python_base_toolkit.utils.data_serialization import default_serialize
 
@@ -16,7 +16,7 @@ def serialize_data(obj: object) -> dict:
 def get_full_exception_message(content: dict) -> str:
     return (
         f'{content["message"]}\n\nCustom Exception Raised!\n'
-        f'{dumps(content, indent=4, sort_keys=False, default=str)}'
+        f"{dumps(content, indent=4, sort_keys=False, default=str)}"
     )
 
 
@@ -24,8 +24,8 @@ class BaseCustomException(Exception):
     def __init__(
         self,
         message_with_marking_dynamic_variables: str,
-        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
-    ):
+        diagnostic_info: dict | DiagnosticInfo | None = None,
+    ) -> None:
         if is_dataclass(diagnostic_info):
             diagnostic_info = diagnostic_info.__dict__
 
@@ -33,23 +33,23 @@ class BaseCustomException(Exception):
         self.message = message_with_marking_dynamic_variables
         self.diagnostic_info = diagnostic_info or {}
 
-    def __str__(self):
+    def __str__(self) -> str:
         exception_content = {
-            'exception_type': self.exception_type,
-            'message': self.message,
-            'diagnostic_info': self.diagnostic_info,
+            "exception_type": self.exception_type,
+            "message": self.message,
+            "diagnostic_info": self.diagnostic_info,
         }
         # return get_full_exception_message(exception_content)
         return dumps(exception_content, indent=4, sort_keys=False, default=str)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return self.__str__()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     be_ins = BaseCustomException(
-        message_with_marking_dynamic_variables='This is a test message with dynamic variables: [var1, var2]',
-        diagnostic_info={'key': 'value'},
+        message_with_marking_dynamic_variables="This is a test message with dynamic variables: [var1, var2]",
+        diagnostic_info={"key": "value"},
     )
 
     print(be_ins.__str__())

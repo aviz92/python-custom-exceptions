@@ -1,14 +1,12 @@
-from typing import Optional
-
-from python_custom_exceptions import BaseCustomException, DiagnosticInfo
+from python_custom_exceptions.base_custom_exception import BaseCustomException, DiagnosticInfo
 
 
 class UnsupportedOSExceptions(BaseCustomException):
     def __init__(
         self,
         os_name: str,
-        diagnostic_info: Optional[dict | DiagnosticInfo] = None,
-    ):
+        diagnostic_info: dict | DiagnosticInfo | None = None,
+    ) -> None:
         message = f'Unsupported OS: ["{os_name}"]'
         super().__init__(
             message_with_marking_dynamic_variables=message,

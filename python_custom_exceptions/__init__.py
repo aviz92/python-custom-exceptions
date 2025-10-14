@@ -1,4 +1,5 @@
 from python_custom_exceptions.base_custom_exception import BaseCustomException, DiagnosticInfo, serialize_data
+from python_custom_exceptions.connection_exceptions import ConnectionException
 from python_custom_exceptions.general_exceptions import (
     ComparisonException,
     ExistAfterOperationException,
@@ -14,14 +15,12 @@ from python_custom_exceptions.general_exceptions import (
     WrongUsageException,
 )
 from python_custom_exceptions.os_exceptions import UnsupportedOSExceptions
-from python_custom_exceptions.connection_exceptions import ConnectionException
-
 
 __all__ = [
     "BaseCustomException",
     "DiagnosticInfo",
     "serialize_data",
-
+    "ConnectionException",
     "ComparisonException",
     "ExistAfterOperationException",
     "IsExistException",
@@ -34,7 +33,5 @@ __all__ = [
     "UnexpectedlySucceededOperationException",
     "UnsupportedExceptions",
     "WrongUsageException",
-
     "UnsupportedOSExceptions",
-    "ConnectionException",
 ]
