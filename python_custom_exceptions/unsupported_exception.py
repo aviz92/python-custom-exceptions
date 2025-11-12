@@ -12,4 +12,3 @@ class UnsupportedExceptions(BaseCustomException):
             message_with_marking_dynamic_variables=message,
             diagnostic_info=diagnostic_info,
         )
-
