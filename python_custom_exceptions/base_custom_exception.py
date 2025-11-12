@@ -44,12 +44,3 @@ class BaseCustomException(Exception):
 
     def __repr__(self) -> str:
         return self.__str__()
-
-
-if __name__ == "__main__":
-    be_ins = BaseCustomException(
-        message_with_marking_dynamic_variables="This is a test message with dynamic variables: [var1, var2]",
-        diagnostic_info={"key": "value"},
-    )
-
-    print(be_ins.__str__())
