@@ -4,9 +4,8 @@ from custom_python_logger import build_logger
 from python_custom_exceptions import (
     ComparisonException,
     ConnectionException,
-    ExistAfterOperationException,
-    NonAllowedEventException,
-    NotExistAfterOperationException,
+    IsExistAfterOperationException,
+    IsNotExistAfterOperationException,
     NotOperationalException,
     OperationException,
     TimedExecutionException,
@@ -61,14 +60,14 @@ def test_not_operational_exception():
 
 
 def test_exist_after_operation_exception():
-    with pytest.raises(ExistAfterOperationException) as exc_info:
-        raise ExistAfterOperationException(subject="file.txt", operation="delete", diagnostic_info={"path": "/tmp"})
+    with pytest.raises(IsExistAfterOperationException) as exc_info:
+        raise IsExistAfterOperationException(subject="file.txt", operation="delete", diagnostic_info={"path": "/tmp"})
     logger.info(f"\n{exc_info.value}")  # noqa
 
 
 def test_not_exist_after_operation_exception():
-    with pytest.raises(NotExistAfterOperationException) as exc_info:
-        raise NotExistAfterOperationException(
+    with pytest.raises(IsNotExistAfterOperationException) as exc_info:
+        raise IsNotExistAfterOperationException(
             subject="folder",
             operation="create",
             diagnostic_info={"path": "/tmp/folder"},
@@ -79,18 +78,6 @@ def test_not_exist_after_operation_exception():
 def test_unexpectedly_succeeded_operation_exception():
     with pytest.raises(UnexpectedlySucceededOperationException) as exc_info:
         raise UnexpectedlySucceededOperationException(operation="fail_test", diagnostic_info={"status": "success"})
-    logger.info(f"\n{exc_info.value}")  # noqa
-
-
-def test_non_allowed_event_exception_with_level():
-    with pytest.raises(NonAllowedEventException) as exc_info:
-        raise NonAllowedEventException(level="ERROR", diagnostic_info={"event": "unauthorized"})
-    logger.info(f"\n{exc_info.value}")  # noqa
-
-
-def test_non_allowed_event_exception_without_level():
-    with pytest.raises(NonAllowedEventException) as exc_info:
-        raise NonAllowedEventException(diagnostic_info={"event": "unauthorized"})
     logger.info(f"\n{exc_info.value}")  # noqa
 
 
