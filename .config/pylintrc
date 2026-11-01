@@ -3,8 +3,6 @@
 [FORMAT]
 max-line-length=120
 max-attributes=15
-max-args=10
-max-returns=10
 
 [MESSAGES CONTROL]
 disable =
