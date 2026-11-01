@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "python-custom-exceptions"
-version = "0.0.6"
+version = "1.0.0"
 description = "A collection of custom exceptions for Python projects."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -26,12 +26,14 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pytest-better-report>=1.0.2",
     "custom-python-logger>=4.1.0",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "python-dotenv>=1.2.4",
     "setuptools>=84.2.1",
     "wheel>=0.48.0",
+    "python-base-command>=0.1.8",
 ]
 
 [project.urls]
